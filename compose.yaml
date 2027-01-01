@@ -1,0 +1,26 @@
+name: summitquest
+
+services:
+  db:
+    image: postgis/postgis:18-3.7
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+    ports:
+      # Reachable only from this computer.
+      - "127.0.0.1:5434:5432"
+    volumes:
+      # PostgreSQL 18 and later store data in a subfolder of this path.
+      - db_data:/var/lib/postgresql
+    healthcheck:
+      # Use TCP: the temporary server that runs during the first setup
+      # accepts only socket connections, so it is not reported as ready.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  db_data:
