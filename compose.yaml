@@ -29,6 +29,12 @@ services:
     # Restart the server when the code changes. Files are checked regularly,
     # which also works for files mounted from Windows.
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir app
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_HOST: ${POSTGRES_HOST:?Set POSTGRES_HOST in .env}
+      POSTGRES_PORT: ${POSTGRES_PORT:?Set POSTGRES_PORT in .env}
     ports:
       # Reachable from the home network, because the iPhone app needs it.
       - "8000:8000"
