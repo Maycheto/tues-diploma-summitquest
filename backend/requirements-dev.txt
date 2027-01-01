@@ -1,0 +1,4 @@
+# Libraries used only for automated tests.
+# After a change, regenerate constraints.txt (see README.md).
+pytest==9.2.0
+httpx2==2.18.4

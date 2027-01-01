@@ -22,5 +22,21 @@ services:
       retries: 10
       start_period: 30s
 
+  backend:
+    build:
+      context: ./backend
+      target: app
+    # Restart the server when the code changes. Files are checked regularly,
+    # which also works for files mounted from Windows.
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir app
+    ports:
+      # Reachable from the home network, because the iPhone app needs it.
+      - "8000:8000"
+    volumes:
+      - ./backend:/code
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   db_data:
