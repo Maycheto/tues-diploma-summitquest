@@ -1,8 +1,33 @@
 # Backend
 
-This folder contains the SummitQuest API, built with Python and FastAPI. It will store its data in PostgreSQL with PostGIS.
+This folder contains the SummitQuest API, built with Python and FastAPI. It stores its data in PostgreSQL with PostGIS.
 
-The backend and the database run locally with Docker Compose.
+See the [main README](../README.md) for how to start the project, run the migrations and run the tests.
+
+## Structure
+
+- `app/`: the application
+- `migrations/`: database migrations
+- `tests/`: automated tests
+
+## Creating a migration
+
+Run these commands in PowerShell from the main project folder.
+
+1. Create a migration from the changes in the code:
+
+   ```powershell
+   docker compose exec backend alembic revision --autogenerate -m "describe the change"
+   ```
+
+2. Read the new file in `migrations/versions/` and correct it if needed.
+3. Run it:
+
+   ```powershell
+   docker compose exec backend alembic upgrade head
+   ```
+
+To check that the code and the database match, run `docker compose exec backend alembic check`.
 
 ## Library versions
 
@@ -24,3 +49,5 @@ To update a library:
    ```powershell
    docker compose up -d --build
    ```
+
+4. Run the tests.
