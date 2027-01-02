@@ -44,5 +44,26 @@ services:
       db:
         condition: service_healthy
 
+  # Runs only on request: docker compose run --rm --build tests
+  tests:
+    profiles: ["tests"]
+    build:
+      context: ./backend
+      target: test
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      # The tests delete and recreate this database.
+      POSTGRES_DB: ${POSTGRES_TEST_DB:?Set POSTGRES_TEST_DB in .env}
+      # Used only to check that the two databases are different.
+      POSTGRES_APP_DB: ${POSTGRES_DB}
+      POSTGRES_HOST: ${POSTGRES_HOST}
+      POSTGRES_PORT: ${POSTGRES_PORT}
+    volumes:
+      - ./backend:/code
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   db_data:
